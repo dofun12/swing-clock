@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write # needed to create the release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: corretto
+          java-version: 21
+          cache: maven
+
+      - name: Build and test
+        run: mvn --batch-mode package
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v1.0.${{ github.run_number }}
+        run: >
+          gh release create "$TAG" target/swing-clock.jar
+          --target "$GITHUB_SHA"
+          --title "Swing Clock $TAG"
+          --generate-notes
