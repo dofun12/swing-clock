@@ -1,6 +1,7 @@
 package org.lemanoman;
 
 import javax.swing.ButtonGroup;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -9,11 +10,14 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Image;
 import java.awt.KeyboardFocusManager;
 import java.awt.Rectangle;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.List;
+import java.util.stream.IntStream;
 
 /** The application window: a bar to switch between the modes, and a borderless fullscreen. */
 class MainWindow extends JFrame {
@@ -31,6 +35,7 @@ class MainWindow extends JFrame {
 
     MainWindow(ClockSettings settings) {
         super("Swing Clock");
+        setIconImages(loadIcons());
 
         ClockPanel clockPanel = new ClockPanel(settings);
         JToggleButton clockButton = addMode("Clock", clockPanel);
@@ -72,6 +77,13 @@ class MainWindow extends JFrame {
         setMinimumSize(new Dimension(800, 520));
         setSize(1000, 640);
         setLocationRelativeTo(null);
+    }
+
+    /** The icon in several sizes, so that the system can pick the sharpest one for each place. */
+    private static List<Image> loadIcons() {
+        return IntStream.of(16, 24, 32, 48, 64, 256)
+                .mapToObj(size -> new ImageIcon(MainWindow.class.getResource("icons/icon-" + size + ".png")).getImage())
+                .toList();
     }
 
     private JToggleButton addMode(String name, JPanel panel) {

@@ -1,3 +1,5 @@
+<img src="docs/icon/swing-clock.svg" alt="" width="96">
+
 # Swing Clock
 
 [![Release](https://github.com/dofun12/swing-clock/actions/workflows/release.yml/badge.svg)](https://github.com/dofun12/swing-clock/actions/workflows/release.yml)

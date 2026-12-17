@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Swing Clock: a steaming coffee cup with a clock on it</title>
+  <rect width="256" height="256" rx="56" fill="#14171C"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g id="steam" stroke="#FFB454" stroke-width="17">
+      <path d="M89 72c-15-14 15-24 0-38"/>
+      <path d="M137 72c-15-14 15-24 0-38"/>
+    </g>
+    <path id="handle" d="M184 122h10a26 26 0 0 1 0 60h-16" stroke="#ECEFF4" stroke-width="17"/>
+  </g>
+  <path id="cup" d="M36 102a10 10 0 0 1 10-10h134a10 10 0 0 1 10 10v66a56 56 0 0 1-56 56H92a56 56 0 0 1-56-56z" fill="#ECEFF4"/>
+  <circle id="face" cx="113" cy="158" r="52" fill="#14171C"/>
+  <g id="ticks" stroke="#9AA4B2" stroke-width="6" stroke-linecap="round">
+    <path d="M113 114v5M157 158h-5M113 202v-5M69 158h5"/>
+  </g>
+  <path id="hands" d="M113 134v24l20 13" fill="none" stroke="#FFB454" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
